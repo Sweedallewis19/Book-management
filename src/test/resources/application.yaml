@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: library-test
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+server:
+  port: 8083
+
+openlibrary:
+  base-url: https://openlibrary.org
+  search-path: /search.json
+  default-limit: 10
+  max-limit: 50

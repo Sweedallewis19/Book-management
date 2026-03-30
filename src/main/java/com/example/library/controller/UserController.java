@@ -34,8 +34,9 @@ public class UserController {
     @PutMapping("/by-username/{username}")
     public User updateUser(@PathVariable String username,
                            @RequestParam(required = false) String password,
-                           @RequestParam(required = false) String role) {
-        return userService.updateUser(username, password, role);
+                           @RequestParam(required = false) String role,
+                           @RequestParam(required = false) String email) {
+        return userService.updateUser(username, password, role, email);
     }
 
     // DELETE BY USERNAME

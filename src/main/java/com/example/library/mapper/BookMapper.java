@@ -15,6 +15,7 @@ public interface BookMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "authors", ignore = true)
     @Mapping(target = "ratings", ignore = true)
+    @Mapping(target = "borrowRecords", ignore = true)
     Book toEntity(BookRequestDTO dto);
 
     BookResponseDTO toDTO(Book book);
@@ -24,5 +25,6 @@ public interface BookMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "authors", ignore = true)
     @Mapping(target = "ratings", ignore = true)
+    @Mapping(target = "borrowRecords", ignore = true)
     void updateFromDTO(BookRequestDTO dto, @MappingTarget Book book);
 }

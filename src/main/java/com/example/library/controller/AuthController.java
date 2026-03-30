@@ -64,8 +64,9 @@ public class AuthController {
         String username = request.get("username");
         String password = request.get("password");
         String role = request.getOrDefault("role", "USER").toUpperCase();
+		String email = request.get("email");
 
-        userService.saveUser(username, password, role);
+        userService.saveUser(username, password, role, email);
 
         return Map.of("message","User registered successfully with role: " + role);
     }

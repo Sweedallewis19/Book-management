@@ -1,6 +1,7 @@
 package com.example.library.dto;
 
 import lombok.Data;
+import java.math.BigDecimal;
 import java.util.Set;
 import java.util.UUID;
 
@@ -12,4 +13,7 @@ public class BookRequestDTO {
     private double rating;
     private double price;
     private Set<UUID> authorIds;
+    private Integer availableCopies;
+    private Integer loanPeriodDays;
+    private BigDecimal finePerDay;
 }

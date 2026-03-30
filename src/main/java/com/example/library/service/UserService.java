@@ -13,7 +13,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public User saveUser(String username, String password, String role) {
+    public User saveUser(String username, String password, String role, String email) {
         if (userRepository.findByUsername(username).isPresent()) {
             throw new RuntimeException("Username already exists");
         }
@@ -22,6 +22,7 @@ public class UserService {
         user.setUsername(username);
         user.setPassword(passwordEncoder.encode(password));
         user.setRole(role);
+		user.setEmail(email);
         
         return userRepository.save(user);
     }
@@ -31,13 +32,16 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
     }
 
-    public User updateUser(String username, String newPassword, String newRole) {
+    public User updateUser(String username, String newPassword, String newRole, String newEmail) {
         User user = findByUsername(username);
         if (newPassword != null && !newPassword.isEmpty()) {
             user.setPassword(passwordEncoder.encode(newPassword));
         }
         if (newRole != null && !newRole.isEmpty()) {
             user.setRole(newRole);
+        }
+        if (newEmail != null && !newEmail.isEmpty()) {
+            user.setEmail(newEmail);
         }
         return userRepository.save(user);
     }

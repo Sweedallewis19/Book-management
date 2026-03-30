@@ -12,6 +12,23 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
 server:
-  port: 8083
+  port: 8084
+
+openlibrary:
+  base-url: https://openlibrary.org
+  search-path: /search.json
+  default-limit: 10
+  max-limit: 50

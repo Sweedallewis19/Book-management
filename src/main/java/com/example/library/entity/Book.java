@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.math.BigDecimal;
 
 @Entity
 @Getter
@@ -23,6 +24,9 @@ public class Book {
     private String category;
     private double rating;
     private double price;
+    private Integer availableCopies = 1;
+    private Integer loanPeriodDays = 14;
+    private BigDecimal finePerDay = new BigDecimal("0.50");
 
     @ManyToMany
     @JoinTable(
@@ -42,4 +46,7 @@ public class Book {
 
     @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BookRating> ratings = new ArrayList<>();
+
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<BorrowRecord> borrowRecords = new ArrayList<>();
 }   
